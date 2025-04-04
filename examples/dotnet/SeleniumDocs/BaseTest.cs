@@ -37,8 +37,12 @@ namespace SeleniumDocs
         {
             ChromeOptions options = new ChromeOptions
             {
-                BrowserVersion = browserVersion
+                BrowserVersion = browserVersion,
+                UseWebSocketUrl = true,
             };
+
+            options.AddArgument("--no-sandbox");
+
             driver = new ChromeDriver(options);
         }
 
